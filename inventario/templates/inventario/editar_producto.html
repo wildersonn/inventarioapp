@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Producto</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'inventario/editar.css' %}">
+</head>
+
+<body>
+    <h1 class="centrar">Editar Producto</h1>
+
+   <form method="post">
+    {% csrf_token %}
+    <input type="text" name="nombre" value="{{ producto.nombre }}">
+    <input type="text" name="descripcion" value="{{ producto.descripcion }}">
+    <input type="number" name="cantidad" value="{{ producto.cantidad }}">
+    <input type="text" name="precio" value="{{ producto.precio }}">
+    <button type="submit">Guardar</button>
+</form>
+
+</body>
+</html>

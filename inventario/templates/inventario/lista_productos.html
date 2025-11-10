@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'inventario/lista.css' %}">
+</head>
+
+<body>
+
+    <h1>Inventario de Productos</h1>
+
+    <a href="{% url 'agregar_producto' %}" class="boton">+ Agregar Producto</a>
+
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+        </tr>
+        {% for producto in productos %}
+        <tr>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.descripcion }}</td>
+            <td>{{ producto.cantidad }}</td>
+            <td>${{ producto.precio }}</td>
+            <td>
+                <a href="{% url 'editar_producto' producto.id %}" class="boton editar">Editar</a>
+                <a href="{% url 'eliminar_producto' producto.id %}" class="boton eliminar">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No hay productos registrados.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
